@@ -197,9 +197,10 @@ story += [P("2. Instalação e abertura", "h1"),
  P("Visão geral da interface", "h2"),
  P("A interface lembra a dos editores de jogos que você já conhece: painéis laterais escuros, "
    "área central de trabalho e duas abas no topo — <b>Personagem</b> e <b>Cenário</b>. "
-   "Na aba de personagem: à esquerda a sheet e os frames fatiados; no centro, o frame atual "
-   "com as caixas; à direita, animações, delays e paleta; embaixo, a pré-visualização animada "
-   "com o espelho do jogador 2."),
+   "Na aba de personagem: à esquerda a sheet, no centro o assistente e as animações, à direita "
+   "o frame atual com as caixas; embaixo fica o dock compacto de frames, em ordem da esquerda "
+   "pra direita — arraste a alça na borda de cima dele pra redimensionar, ou recolha com o botão "
+   "▾ quando quiser mais espaço pro centro. A altura e o recolhimento ficam salvos."),
  img(A["prev_p"], 182), CAP("Aba Personagem: Yusuke carregado, bbox desenhada e paleta conferindo 15 cores."),
  img(A["prev_c"], 182), CAP("Aba Cenário: Raizen Stage com lutador de referência, espelho e névoa.")]
 
@@ -255,7 +256,10 @@ story += [img(A["caixas"], 82),
 story += NOTE("Boa notícia para quem adapta do SNES: o sprite do Yusuke do Yu Yu Final já tinha exatamente 15 cores. Muita sheet 16-bit já nasce quase pronta para o Mega Drive.")
 story += [P("Passo 7 — Pré-visualizar", "h2"),
  P("Aperte o play e veja a animação rodando com as caixas desenhadas e o <b>espelho do P2</b> "
-   "ao lado. Confira: os pés ficam ancorados? A troca de pernas no walk lê na silhueta? O "
+   "ao lado. O botão <b>Loop</b>, junto do play, liga e desliga a repetição: ligado, a "
+   "animação repete sem parar; desligado, toca uma vez e para no último frame — ótimo "
+   "pra conferir golpe com impacto segurado. "
+   "Confira: os pés ficam ancorados? A troca de pernas no walk lê na silhueta? O "
    "impacto está segurado? Se algo parecer travado, quase sempre é delay ou frame repetido — "
    "não economize frames onde o movimento pede."),
  img(A["reigun"], 165), CAP("Rei Gun completo: charge na mão, disparo, projétil e impacto — tudo da sheet."),
@@ -398,7 +402,8 @@ story += [P("Barra de menus e Visualizador de VDP", "h2"),
    "Ctrl+S, exemplo), <b>Editar</b> (desfazer, refazer, duplicar, espelhar, conferir), "
    "<b>Visualizador de VDP</b>, <b>Exportar</b> (projeto, PNGs, tiras, recursos SGDK, cenário "
    "e este manual), <b>Executar</b> (pré-visualizar animação, luta jogável e exportar ROM "
-   "pra testes) e <b>Temas</b> (Normal, DragonBlue e Yellow Dragon)."),
+   "pra testes) e <b>Temas</b> (Normal, DragonBlue e Yellow Dragon). A barra de menus e "
+   "as abas ficam <b>fixas no topo</b> durante a rolagem — o menu nunca some da visão."),
  P("O <b>Visualizador de VDP</b> mostra a tela 320×224 como fica no Mega Drive — cenário, os "
    "dois lutadores e a névoa — e estima o hardware: paletas PAL0–PAL3, cores do lutador "
    "(limite 15), tiles únicos do cenário, tiles do frame atual e <b>VRAM estimada</b> dos "

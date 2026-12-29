@@ -145,12 +145,46 @@ details.avancado .linha{margin-top:9px}
 .passos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .passo{font-size:11.5px;font-weight:700;color:var(--passo-txt);background:var(--passo-bg);border:1px solid var(--passo-borda);padding:5px 11px;border-radius:999px}
 .passo b{color:var(--acc)}
-.dockFrames{position:sticky;bottom:0;z-index:6;margin-top:16px;box-shadow:0 -8px 28px rgba(0,0,0,.5)}
-.dockFrames .thumbs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;padding-bottom:6px}
-.dockFrames .thumb{flex:0 0 74px;position:relative}
+/* ===== v0.4.1: dock de frames compacto (feedback do igor: "quadradão embaixo") ===== */
+.dockFrames{position:sticky;bottom:0;z-index:6;margin-top:10px;margin-bottom:0;padding:4px 10px 7px;box-shadow:0 -8px 28px rgba(0,0,0,.5)}
+.dockAlca{height:9px;margin:-2px -10px 2px;cursor:ns-resize;display:flex;align-items:center;justify-content:center}
+.dockAlca::before{content:'';width:64px;height:4px;border-radius:3px;background:var(--linha2)}
+.dockAlca:hover::before{background:var(--acc)}
+.dockBarra{display:flex;gap:7px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+.dockBarra h2{margin:0;white-space:nowrap}
+.dockBarra h2::after{display:none}
+.dockBarra button{padding:5px 10px;white-space:nowrap}
+.dockBarra input{padding:5px 8px}
+.dockBarra #dockDica{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dockBarra details.avancado{margin:0;border:0;padding:0;position:relative;flex:0 0 auto}
+.dockBarra details.avancado .linha{position:absolute;bottom:calc(100% + 8px);right:0;flex-wrap:nowrap;background:linear-gradient(180deg,var(--menu1),var(--menu2));border:1px solid var(--linha2);border-radius:9px;box-shadow:0 14px 36px rgba(0,0,0,.6);padding:8px;margin:0;z-index:8}
+.dockFrames .thumbs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;padding:5px 0 3px;margin-top:2px}
+.dockFrames .thumb{flex:0 0 calc(var(--thumb-h,48px) * .82);position:relative;padding:2px}
+.dockFrames .thumb img{display:block;width:100%;height:var(--thumb-h,48px);object-fit:contain}
+.dockFrames .thumb span{font-size:8.5px}
+.dockFrames.recolhido .thumbs{display:none}
+.dockFrames.recolhido .dockAlca{cursor:default}
+#frameCanvas{display:block;margin:0 auto;max-width:100%;max-height:308px;width:auto;height:auto}
+.checkGrid{max-height:262px;overflow:auto;padding-right:2px}
+#animList{max-height:460px;overflow:auto;padding-right:2px}
+@media(max-height:840px){
+ header{padding:6px 18px}header img.logo{width:34px;height:34px}
+ nav{padding:8px 18px 0}main{padding:10px 18px 18px}
+ .card{padding:10px 14px;margin-bottom:12px}.card h2{margin-bottom:8px}
+ .checkGrid{max-height:178px}#frameCanvas{max-height:238px}
+ .drop{padding:10px}
+}
 .dockFrames .num{position:absolute;top:2px;left:2px;background:var(--acc);color:var(--ativo-txt);font-weight:800;font-size:10px;border-radius:50%;width:17px;height:17px;line-height:17px}
 .dockFrames .thumb.sobreDrop{border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}
 .menubar{display:flex;gap:2px;padding:6px 14px;background:var(--menubar-bg);border-bottom:1px solid var(--linha);position:relative;z-index:20}
+/* ===== v0.4.2: menu superior fixo (feedback do igor: some ao mover o slider) =====
+   O cabeçalho do dragão rola e sai; a barra de menus gruda no topo e as
+   abas grudam logo abaixo dela, sempre na visão durante a rolagem e o
+   redimensionamento do dock. Sticky fica no fluxo: não cobre conteúdo.
+   --altura-menubar é medido no editor.js (fallback abaixo). */
+:root{--altura-menubar:45px}
+.menubar{position:sticky;top:0;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+nav{position:sticky;top:var(--altura-menubar);z-index:39;padding:8px 18px;background:var(--menubar-bg);border-bottom:1px solid var(--linha);box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(3px);flex-wrap:wrap}
 .menu{position:relative}.menu>button{background:transparent;border:1px solid transparent;box-shadow:none;padding:6px 13px;border-radius:6px}
 .menu>button:hover,.menu.aberto>button{background:color-mix(in srgb,var(--acc) 13%,transparent);border-color:color-mix(in srgb,var(--acc) 40%,transparent);transform:none}
 .menuLista{display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:270px;background:linear-gradient(180deg,var(--menu1),var(--menu2));border:1px solid var(--linha2);border-radius:9px;box-shadow:0 14px 36px rgba(0,0,0,.6);padding:6px}
@@ -326,29 +360,34 @@ details.avancado .linha{margin-top:9px}
     <canvas id="previewCanvas" class="pix" width="320" height="224" style="width:100%"></canvas>
     <div class="linha" style="margin-top:8px">
       <button id="btnPlay" class="primario">▶ Tocar animação</button>
+      <button id="btnLoop" class="ativo" aria-pressed="true" title="Loop da pré-visualização: ligado repete a animação; desligado toca uma vez e para no último frame">🔁 Loop: ligado</button>
       <label style="margin:0"><input type="checkbox" id="chkCaixas" checked style="width:auto"> mostrar caixas</label>
       <label style="margin:0"><input type="checkbox" id="chkEspelho" style="width:auto"> espelhar (P2)</label>
     </div>
   </div>
  </div>
 </div>
-  <div class="card dockFrames"><h2>2 · Frames <span class="pequeno" id="frameCount"></span></h2>
-    <div class="passos"><span class="passo"><b>1</b> Importar a sheet</span><span class="passo"><b>2</b> Fatiar os frames</span><span class="passo"><b>3</b> Arrastar pra animação ↓</span></div>
-    <div class="linha"><label style="margin:0">Personagem</label><input id="charName" value="Yusuke" style="width:150px">
-    <button id="btnAddAnim" class="primario">＋ Adicionar frame à animação</button>
-    <button id="dockAnim" class="ativo">🎞 Animação atual (em ordem)</button>
-    <button id="dockTodos">Todos os frames</button></div>
-    <p class="pequeno" id="dockDica">Clique num frame pra ver/editar. <b>Arraste</b> o frame até uma animação abaixo (ou duplo clique) pra adicionar.</p>
-    <div class="thumbs" id="thumbs" style="margin-top:10px"></div>
-    <details class="avancado"><summary>Ações avançadas dos frames</summary>
-      <div class="linha">
-        <button id="btnDupFrame">⧉ Duplicar frame</button>
-        <button id="btnDelFrame">🗑 Excluir frame</button>
-        <button id="btnSemHit">Remover attackbox</button>
-        <button id="btnExemplo">↺ Recarregar exemplo Yusuke</button>
-        <button id="btnLimpar">Limpar tudo</button>
-      </div>
-    </details>
+  <div class="card dockFrames" id="dockFrames">
+    <div class="dockAlca" id="dockAlca" title="Arraste pra redimensionar o dock de frames"></div>
+    <div class="dockBarra">
+      <h2>2 · Frames <span class="pequeno" id="frameCount"></span></h2>
+      <input id="charName" value="Yusuke" style="width:118px" title="Nome do personagem" aria-label="Nome do personagem">
+      <button id="btnAddAnim" class="primario">＋ Adicionar à animação</button>
+      <button id="dockAnim" class="ativo">🎞 Animação atual</button>
+      <button id="dockTodos">Todos os frames</button>
+      <span class="pequeno" id="dockDica">Clique num frame pra ver/editar.</span>
+      <details class="avancado"><summary>Avançado</summary>
+        <div class="linha">
+          <button id="btnDupFrame">⧉ Duplicar frame</button>
+          <button id="btnDelFrame">🗑 Excluir frame</button>
+          <button id="btnSemHit">Remover attackbox</button>
+          <button id="btnExemplo">↺ Recarregar exemplo Yusuke</button>
+          <button id="btnLimpar">Limpar tudo</button>
+        </div>
+      </details>
+      <button id="dockRecolher" title="Recolher/expandir o dock de frames">▾</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
   </div>
 </section>
 

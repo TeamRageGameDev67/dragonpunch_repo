@@ -25,8 +25,11 @@ um mundo novo nas homebrews.
   pain, queda, levantar, vitória, especial, projétil) com progresso e
   conferência automática.
 - **Fatiador de sheets** — por grade, clique ou arraste, com remoção de fundo
-  por chroma. Frames em timeline na parte de baixo, da esquerda pra direita,
-  arrastáveis para reordenar.
+  por chroma. Frames em dock compacto na parte de baixo, da esquerda pra direita,
+  arrastáveis para reordenar, com alça pra redimensionar e botão de
+  recolher (v0.4.1). Menu superior e abas fixos no topo durante a
+  rolagem, loop ligável na pré-visualização e walk animando na luta
+  jogável (v0.4.2).
 - **Criar a partir de sprites existentes** — espelhar, compor frame de partes,
   recolor de paleta (P2), ampliar 1,5× com limpeza.
 - **Cenários** — recorte 320×224 ou 512×224, lutador de referência, névoa em

@@ -32,6 +32,13 @@ function novoId(base){let id=(base||'frame').replace(/[^a-z0-9_]/gi,'_').toLower
 function baixar(nome,href){const a=document.createElement('a');a.href=href;a.download=nome;a.click();}
 function baixarTexto(nome,txt){baixar(nome,URL.createObjectURL(new Blob([txt],{type:'text/plain'})));}
 
+/* v0.4.2: menu superior fixo — mede a barra de menus pra aba grudar logo
+   abaixo dela (top exato, sem vão nem sobreposição em qualquer resolução) */
+function medirMenubar(){const m=$('menubar');if(!m)return;
+  document.documentElement.style.setProperty('--altura-menubar',m.offsetHeight+'px');}
+medirMenubar();window.addEventListener('resize',medirMenubar);
+if(window.ResizeObserver)new ResizeObserver(medirMenubar).observe($('menubar'));
+
 /* ---------- abas ---------- */
 function aba(qual){[['tabPers','secPers'],['tabCen','secCen'],['tabMus','secMus'],['tabSfx','secSfx'],['tabExp','secExp']].forEach(([t,s])=>{
   $(t).classList.toggle('ativo',t===qual);$(s).classList.toggle('oculto',t!==qual);});
@@ -200,6 +207,27 @@ function renderFrames(){const t=$('thumbs');t.innerHTML='';
     t.appendChild(d);});}
 $('dockAnim').onclick=()=>{S.dockModo='anim';renderFrames();};
 $('dockTodos').onclick=()=>{S.dockModo='todos';renderFrames();};
+/* v0.4.1: dock compacto — alça pra redimensionar + recolher/expandir (salvo) */
+(function(){const dock=$('dockFrames');if(!dock)return;
+  const aplicar=h=>{h=Math.max(36,Math.min(150,h));
+    dock.style.setProperty('--thumb-h',h+'px');
+    try{localStorage.setItem('dragonpunch-dock-h',h);}catch(e){}};
+  try{const h=parseInt(localStorage.getItem('dragonpunch-dock-h'));
+    if(h)aplicar(h);
+    if(localStorage.getItem('dragonpunch-dock-recolhido')==='1'){
+      dock.classList.add('recolhido');$('dockRecolher').textContent='▴';}}catch(e){}
+  $('dockRecolher').onclick=()=>{const r=dock.classList.toggle('recolhido');
+    $('dockRecolher').textContent=r?'▴':'▾';
+    try{localStorage.setItem('dragonpunch-dock-recolhido',r?'1':'0');}catch(e){}};
+  $('dockAlca').addEventListener('pointerdown',e=>{
+    if(dock.classList.contains('recolhido'))return;
+    e.preventDefault();const y0=e.clientY;
+    const h0=parseInt(getComputedStyle(dock).getPropertyValue('--thumb-h'))||48;
+    const mover=ev=>aplicar(h0+(y0-ev.clientY));
+    const soltar=()=>{removeEventListener('pointermove',mover);
+      removeEventListener('pointerup',soltar);};
+    addEventListener('pointermove',mover);addEventListener('pointerup',soltar);});
+})();
 $('btnAddAnim').onclick=()=>{const a=S.animations[S.selAnim];
   if(!a)return alert('Crie/selecione uma animação primeiro (checklist ou lista abaixo).');
   if(!S.selFrame)return alert('Selecione um frame primeiro.');
@@ -312,12 +340,23 @@ function desenharPreview(f){const c=$('previewCanvas'),x=c.getContext('2d');
       x.strokeStyle=cor;x.lineWidth=1;x.strokeRect(px+b.x+.5,py+b.y+.5,b.w,b.h);};
       caixa(f.hurt,'#40c4ff');caixa(f.hit,'#ff5252');}
     x.restore();});}
+/* v0.4.2: loop da pré-visualização ligável/desligável (pedido do igor).
+   Ligado repete; desligado toca uma vez e para no último frame. */
+let loopPreview=localStorage.getItem('dragonpunch-loop-preview')!=='0';
+function aplicarLoopPreview(){const b=$('btnLoop');if(!b)return;
+  b.textContent=loopPreview?'🔁 Loop: ligado':'➡ Loop: desligado';
+  b.classList.toggle('ativo',loopPreview);b.setAttribute('aria-pressed',String(loopPreview));}
+$('btnLoop').onclick=()=>{loopPreview=!loopPreview;
+  localStorage.setItem('dragonpunch-loop-preview',loopPreview?'1':'0');aplicarLoopPreview();};
+aplicarLoopPreview();
+function pararPreview(){tocando=false;clearTimeout(playTimer);$('btnPlay').textContent='▶ Tocar animação';}
 $('btnPlay').onclick=()=>{const a=S.animations[S.selAnim];
-  if(tocando){tocando=false;clearTimeout(playTimer);$('btnPlay').textContent='▶ Tocar animação';return;}
+  if(tocando){pararPreview();return;}
   if(!a||!a.frames.length)return alert('A animação selecionada está vazia.');
   tocando=true;$('btnPlay').textContent='⏸ Parar';let i=0;
-  const passo=()=>{if(!tocando)return;const x=a.frames[i%a.frames.length];
-    desenharPreview(framePorId(x.frame));i++;
+  const passo=()=>{if(!tocando)return;
+    if(i>=a.frames.length){if(!loopPreview){pararPreview();return;}i=0;}
+    const x=a.frames[i];desenharPreview(framePorId(x.frame));i++;
     playTimer=setTimeout(passo,x.dur*1000/60);};passo();};
 
 /* ---------- paleta ---------- */
@@ -815,7 +854,12 @@ function novoLutador(x,dir){return{x,y:208,vy:0,dir,vida:S.props.vida||100,estad
   frame:0,tick:0,noChao:true,acertou:false,projetilLancado:false,guardAte:0,iaProx:0,iaAcao:null,
   dashAte:0,hitstop:0};}
 function trocarEstado(L,estado){const a=animPorEstado(estado)||animPorEstado(100);
-  if(!a)return;L.anim=a;L.estado=a.state;L.frame=0;L.tick=0;L.acertou=false;L.projetilLancado=false;}
+  if(!a)return;
+  /* v0.4.2 bug do igor: andando, entradaP1/iaP2 chamam trocarEstado(walk)
+     todo frame e isso zerava frame/tick — Yusuke deslizava estatico no
+     frame 1. Trocar pro estado em que ja esta e no-op (pain/queda reiniciam). */
+  if(L.anim===a&&L.estado===a.state&&![501,550].includes(a.state))return;
+  L.anim=a;L.estado=a.state;L.frame=0;L.tick=0;L.acertou=false;L.projetilLancado=false;}
 function frameAtual(L){if(!L.anim)return null;
   const x=L.anim.frames[Math.min(L.frame,L.anim.frames.length-1)];return framePorId(x.frame);}
 function caixaMundo(L,caixa){if(!caixa)return null;
@@ -1523,7 +1567,12 @@ static const AnimDP *procurarAnim(u16 estado) {
     return &animacoes[0];
 }
 static void trocarEstado(Lutador *L, u16 estado) {
-    L->anim = procurarAnim(estado); L->frame = 0; L->tick = 0;
+    const AnimDP *a = procurarAnim(estado);
+    /* v0.4.2: andando, a entrada chama trocarEstado(walk) todo frame;
+       sem esta trava frame/tick zeravam e o lutador deslizava estatico
+       no frame 1. Mesmo estado = no-op (pain/queda reiniciam). */
+    if (L->anim == a && estado != 501 && estado != 550) return;
+    L->anim = a; L->frame = 0; L->tick = 0;
     L->acertou = FALSE; L->lancou = FALSE;
     SPR_setFrame(L->spr, 0);
 }
