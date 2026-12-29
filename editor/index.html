@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>DragonPunch — Editor de Personagens e Cenários</title>
+<link rel="icon" id="favicon" href="dragonpunch_icone.png">
+<script>/* tema salvo aplicado antes do CSS pintar (sem flash) */
+(function(){var t='normal';try{t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('dragonpunch-tema')||'normal';}catch(e){}
+if(['normal','dragonblue','yellow'].indexOf(t)<0)t='normal';
+document.documentElement.dataset.tema=t;})();</script>
+<style>
+/* ===== temas v0.4: Normal / DragonBlue / Yellow Dragon ===== */
+:root,:root[data-tema="normal"]{--bg:#14101f;--panel:rgba(24,17,42,.90);--panel2:rgba(40,32,64,.92);--txt:#f2ecff;--mut:#b7a8d9;--acc:#ffb300;--acc2:#7c4dff;--ok:#69f0ae;--bad:#ff5252;--hurt:#40c4ff;--hit:#ff5252;
+--linha:rgba(255,255,255,.09);--linha2:rgba(255,255,255,.16);--raio:10px;
+--fundo-img:url('dragonpunch_fundo.jpg');--veu1:rgba(16,12,26,.55);--veu2:rgba(16,12,26,.78);
+--header1:rgba(70,14,8,.92);--header2:rgba(18,14,30,.94);--header-borda:rgba(255,87,34,.55);--logo-borda:rgba(255,140,60,.7);
+--brasa:#ff5722;--titulo1:#ffe082;--titulo2:#ffb300;--titulo3:#ff5722;--sub:#cbbde8;
+--nav-bg:rgba(28,21,48,.88);--card1:rgba(31,24,54,.94);--card2:rgba(22,17,40,.94);--card-borda:#5a3a5c;--card-titulo:#ffc266;
+--btn1:#3a2d63;--btn2:#2c2150;--borda:#4a3a75;--ativo1:#ffc233;--ativo2:#ff9800;--ativo-txt:#2a1a00;
+--prim1:#8b5cf6;--prim2:#6d3df0;--prim-txt:#fff;--inset:#171129;
+--drop-borda:rgba(160,130,255,.55);--drop-bg:rgba(124,77,255,.06);--drop-txt:#ffd27a;
+--checker1:#241b3d;--checker2:#1a1330;--thumb-borda:#372a5c;--anim-bg:rgba(23,17,41,.75);
+--aviso-bg:rgba(23,17,41,.8);--aviso-ruim-bg:#452127;--aviso-ruim-txt:#ffb3b3;
+--scroll-thumb:#43336e;--passo-bg:rgba(124,77,255,.16);--passo-borda:rgba(160,130,255,.35);--passo-txt:#e8defc;
+--menubar-bg:rgba(14,10,24,.96);--menu1:#2b2149;--menu2:#1d1638;--menu-item-hover:rgba(124,77,255,.25);
+--modal-veu:rgba(8,5,16,.78);--modal-borda:rgba(255,140,60,.5);--check-ok:#2e7d52;--barra1:#ff5722;--barra2:#ffb300}
+:root[data-tema="dragonblue"]{--bg:#050e1d;--panel:rgba(8,22,44,.92);--panel2:rgba(14,38,72,.94);--txt:#eaf4ff;--mut:#a9c6e8;--acc:#38b6ff;--acc2:#1e88e5;--ok:#69f0ae;--bad:#ff5252;--hurt:#40c4ff;--hit:#ff5252;
+--fundo-img:url('dragonpunch_fundo_blue.jpg');--veu1:rgba(4,12,26,.55);--veu2:rgba(4,12,26,.80);
+--header1:rgba(6,32,72,.94);--header2:rgba(5,14,30,.95);--header-borda:rgba(56,182,255,.55);--logo-borda:rgba(56,182,255,.75);
+--brasa:#1e88e5;--titulo1:#cfefff;--titulo2:#38b6ff;--titulo3:#1565ff;--sub:#bcd8f5;
+--nav-bg:rgba(10,30,58,.90);--card1:rgba(13,34,66,.95);--card2:rgba(8,22,46,.95);--card-borda:#1d4a7a;--card-titulo:#7fd0ff;
+--btn1:#17457c;--btn2:#0f3260;--borda:#25598f;--ativo1:#5cc8ff;--ativo2:#1e9be0;--ativo-txt:#00182b;
+--prim1:#2196f3;--prim2:#1565c0;--prim-txt:#fff;--inset:#08182e;
+--drop-borda:rgba(56,182,255,.55);--drop-bg:rgba(30,136,229,.10);--drop-txt:#aee2ff;
+--checker1:#10294a;--checker2:#0a1c34;--thumb-borda:#1d4a7a;--anim-bg:rgba(8,24,48,.78);
+--aviso-bg:rgba(8,24,48,.85);--aviso-ruim-bg:#452127;--aviso-ruim-txt:#ffb3b3;
+--scroll-thumb:#1d4a7a;--passo-bg:rgba(30,136,229,.18);--passo-borda:rgba(56,182,255,.40);--passo-txt:#dff1ff;
+--menubar-bg:rgba(4,12,26,.97);--menu1:#0e2c52;--menu2:#081c38;--menu-item-hover:rgba(30,136,229,.30);
+--modal-veu:rgba(2,6,16,.80);--modal-borda:rgba(56,182,255,.55);--check-ok:#2e7d52;--barra1:#1565ff;--barra2:#38b6ff}
+:root[data-tema="yellow"]{--bg:#0a0a0a;--panel:rgba(18,18,18,.93);--panel2:rgba(34,34,34,.95);--txt:#f5f5f5;--mut:#cfcfcf;--acc:#ffd400;--acc2:#9e9e9e;--ok:#69f0ae;--bad:#ff5252;--hurt:#40c4ff;--hit:#ff5252;
+--linha:rgba(255,212,0,.16);--linha2:rgba(255,255,255,.22);
+--fundo-img:url('dragonpunch_fundo_yellow.jpg');--veu1:rgba(0,0,0,.52);--veu2:rgba(0,0,0,.80);
+--header1:rgba(24,20,0,.94);--header2:rgba(10,10,10,.96);--header-borda:rgba(255,212,0,.65);--logo-borda:rgba(255,212,0,.85);
+--brasa:#ffd400;--titulo1:#fff6c9;--titulo2:#ffd400;--titulo3:#c79a00;--sub:#e3e3e3;
+--nav-bg:rgba(22,22,22,.92);--card1:rgba(26,26,26,.96);--card2:rgba(14,14,14,.96);--card-borda:#4d4d4d;--card-titulo:#ffd400;
+--btn1:#333333;--btn2:#222222;--borda:#555555;--ativo1:#ffe14d;--ativo2:#f5c400;--ativo-txt:#141000;
+--prim1:#ffe14d;--prim2:#f5c400;--prim-txt:#141000;--inset:#101010;
+--drop-borda:rgba(255,212,0,.60);--drop-bg:rgba(255,212,0,.07);--drop-txt:#ffe873;
+--checker1:#262626;--checker2:#171717;--thumb-borda:#4d4d4d;--anim-bg:rgba(20,20,20,.85);
+--aviso-bg:rgba(20,20,20,.9);--aviso-ruim-bg:#452127;--aviso-ruim-txt:#ffb3b3;
+--scroll-thumb:#5a4d00;--passo-bg:rgba(255,212,0,.13);--passo-borda:rgba(255,212,0,.45);--passo-txt:#f5f5f5;
+--menubar-bg:rgba(8,8,8,.98);--menu1:#242424;--menu2:#141414;--menu-item-hover:rgba(255,212,0,.18);
+--modal-veu:rgba(0,0,0,.82);--modal-borda:rgba(255,212,0,.65);--check-ok:#2e7d52;--barra1:#c79a00;--barra2:#ffd400}
+.menu[data-menu="temas"] .menuLista{min-width:350px}
+.menuLista button .check{display:inline-block;width:18px;color:var(--acc);font-weight:800}
+.menuLista button .temaNome{flex:1}
+
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--txt);position:relative;min-height:100vh}body::before{content:'';position:fixed;inset:0;background:var(--fundo-img) center/cover no-repeat;opacity:.48;z-index:-2}body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,var(--veu1),var(--veu2));z-index:-1}
+header{display:flex;gap:12px;align-items:center;padding:10px 16px;background:linear-gradient(90deg,var(--header1),var(--header2));border-bottom:2px solid var(--brasa);backdrop-filter:blur(2px)}header img.logo{width:52px;height:52px;border-radius:10px;border:2px solid var(--brasa);object-fit:cover}header h1 .dp{background:linear-gradient(180deg,var(--titulo1),var(--titulo2) 45%,var(--titulo3));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2.2px;text-shadow:none}
+header h1{font-size:19px;margin:0}header .sub{color:var(--mut);font-size:12px}
+nav{display:flex;gap:8px;padding:10px 16px 0}
+button{background:var(--panel2);color:var(--txt);border:1px solid var(--borda);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--acc)}button.ativo{background:var(--acc);color:var(--ativo-txt);font-weight:700}
+button.primario{background:var(--acc2);font-weight:700}
+main{padding:12px 16px 40px}
+.grid{display:grid;grid-template-columns:340px 1fr 320px;gap:14px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);backdrop-filter:blur(3px);border:1px solid var(--card-borda);box-shadow:0 4px 18px rgba(0,0,0,.45);border-radius:12px;padding:12px;margin-bottom:14px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--acc);text-transform:uppercase;letter-spacing:.5px}
+label{font-size:12px;color:var(--mut);display:block;margin:8px 0 3px}
+input,select{background:var(--inset);color:var(--txt);border:1px solid var(--borda);border-radius:6px;padding:6px;width:100%}
+input[type=number]{width:74px;display:inline-block}input[type=range]{width:100%}
+.linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.linha>*{flex:0 0 auto}
+.drop{border:2px dashed var(--drop-borda);border-radius:10px;padding:16px;text-align:center;color:var(--mut);cursor:pointer}
+.drop.sobre{border-color:var(--acc);color:var(--acc)}
+canvas.pix{image-rendering:pixelated;background:repeating-conic-gradient(var(--checker1) 0 25%,var(--checker2) 0 50%) 0 0/16px 16px;border:1px solid var(--borda);border-radius:8px;max-width:100%}
+#sheetCanvas{cursor:crosshair;width:100%}
+#frameCanvas{cursor:crosshair}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;max-height:300px;overflow:auto}
+.thumb{border:2px solid var(--thumb-borda);border-radius:8px;padding:3px;background:var(--inset);cursor:pointer;text-align:center;width:74px}
+.thumb.sel{border-color:var(--acc)}.thumb img{width:56px;height:60px;object-fit:contain;image-rendering:pixelated}
+.thumb span{display:block;font-size:9px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.animItem{border:1px solid var(--thumb-borda);border-radius:8px;padding:8px;margin-bottom:8px;background:var(--anim-bg)}
+.animItem.sel{border-color:var(--acc)}
+.timeline{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tlFrame{text-align:center;border:1px solid var(--borda);border-radius:8px;padding:3px;background:var(--inset)}
+.tlFrame img{width:44px;height:48px;object-fit:contain;image-rendering:pixelated}
+.tlFrame input{width:44px;padding:2px;text-align:center}.tlFrame button{padding:1px 6px;font-size:11px}
+.swatches{display:flex;flex-wrap:wrap;gap:4px}.sw{width:22px;height:22px;border-radius:5px;border:1px solid #0008}
+.aviso{font-size:12px;padding:8px;border-radius:8px;margin-top:8px;background:var(--aviso-bg)}
+.aviso.ok{color:var(--ok)}.aviso.ruim{color:var(--aviso-ruim-txt);background:var(--aviso-ruim-bg)}
+.pequeno{font-size:11px;color:var(--mut)}
+#previewCanvas,#cenarioCanvas{background:#000}
+.oculto{display:none}
+kbd{background:var(--inset);border:1px solid var(--borda);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:11px}
+.barra{height:14px;background:var(--inset);border:1px solid var(--borda);border-radius:8px;overflow:hidden}.barra>div{height:100%;background:linear-gradient(90deg,var(--barra1),var(--barra2));transition:width .3s}
+.checkGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:10px}
+.checkItem{text-align:left;font-size:12px;padding:7px 9px}.checkItem.ok{border-color:var(--check-ok)}.checkItem.falta{opacity:.75;border-style:dashed}
+.checkItem small{display:block;color:var(--mut)}
+.relatorio{white-space:pre-wrap;font-size:12px;line-height:1.55;max-height:320px;overflow:auto}
+.sw{cursor:pointer}.sw.sel{outline:3px solid var(--acc)}
+input[type=color]{width:52px;height:36px;padding:2px}
+.toolGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.toolGrid button{width:100%}
+#partePreview{width:72px;height:72px;object-fit:contain;image-rendering:pixelated;background:repeating-conic-gradient(var(--checker1) 0 25%,var(--checker2) 0 50%) 0 0/12px 12px;border:1px solid var(--borda);border-radius:8px}
+/* ===== acabamento profissional v0.3 + temas v0.4 (tudo via variáveis) ===== */
+body{font:13px/1.45 "Segoe UI",Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{opacity:.30}body::after{background:linear-gradient(180deg,var(--veu1),var(--veu2))}
+header{padding:10px 18px;background:linear-gradient(90deg,var(--header1),var(--header2));border-bottom:1px solid var(--header-borda);box-shadow:0 2px 14px rgba(0,0,0,.45)}
+header img.logo{width:44px;height:44px;border-radius:9px;border:1px solid var(--logo-borda)}
+header h1{font-size:17px;font-weight:800;letter-spacing:2.2px}
+header .sub{font-size:11.5px;color:var(--sub);letter-spacing:.2px}
+nav{padding:12px 18px 0;gap:6px}
+nav button{border-radius:999px;padding:7px 16px;font-weight:600;background:var(--nav-bg)}
+main{padding:14px 18px 44px}.grid{gap:16px}
+.card{background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--linha);border-radius:var(--raio);box-shadow:0 6px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.05);padding:14px 16px;margin-bottom:16px}
+.card h2{font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:var(--card-titulo);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 35%,transparent),transparent)}
+button{border:1px solid var(--linha2);background:linear-gradient(180deg,var(--btn1),var(--btn2));border-radius:7px;padding:7px 13px;font:600 12.5px "Segoe UI",system-ui,sans-serif;transition:all .15s;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+button:hover{border-color:color-mix(in srgb,var(--acc) 75%,transparent);transform:translateY(-1px)}
+button:active{transform:translateY(0);box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.ativo{background:linear-gradient(180deg,var(--ativo1),var(--ativo2));color:var(--ativo-txt);border-color:var(--ativo2)}
+button.primario{background:linear-gradient(180deg,var(--prim1),var(--prim2));border-color:var(--prim1);color:var(--prim-txt)}
+input,select{background:var(--inset);border:1px solid var(--linha2);border-radius:7px;padding:7px 9px;font:13px "Segoe UI",system-ui,sans-serif}
+input:hover,select:hover{border-color:rgba(255,255,255,.3)}
+label{font-size:11.5px;font-weight:600;letter-spacing:.3px}
+.drop{border:1.5px dashed var(--drop-borda);background:var(--drop-bg);border-radius:var(--raio);padding:18px;transition:all .15s}
+.drop:hover,.drop.sobre{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);color:var(--drop-txt)}
+.thumb{border:1px solid var(--linha);border-radius:8px;background:var(--inset);transition:all .13s;cursor:grab}
+.thumb:hover{border-color:color-mix(in srgb,var(--acc) 60%,transparent);transform:translateY(-1px)}
+.thumb.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 4px 12px rgba(0,0,0,.4)}
+.animItem{border:1px solid var(--linha);background:var(--anim-bg);border-radius:8px}
+.animItem.sel{border-color:color-mix(in srgb,var(--acc) 80%,transparent);box-shadow:inset 3px 0 0 var(--acc)}
+.animItem.sobreDrop{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.tlFrame{border:1px solid var(--linha);background:var(--inset)}
+.checkItem{background:var(--anim-bg)}
+.aviso{border:1px solid var(--linha);background:var(--aviso-bg)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:6px;border:2px solid var(--inset)}::-webkit-scrollbar-track{background:transparent}
+details.avancado{margin-top:10px;border-top:1px solid var(--linha);padding-top:8px}
+details.avancado summary{cursor:pointer;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.4px;list-style:none}
+details.avancado summary::before{content:'▸ ';color:var(--acc)}
+details.avancado[open] summary::before{content:'▾ '}
+details.avancado .linha{margin-top:9px}
+.passos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.passo{font-size:11.5px;font-weight:700;color:var(--passo-txt);background:var(--passo-bg);border:1px solid var(--passo-borda);padding:5px 11px;border-radius:999px}
+.passo b{color:var(--acc)}
+.dockFrames{position:sticky;bottom:0;z-index:6;margin-top:16px;box-shadow:0 -8px 28px rgba(0,0,0,.5)}
+.dockFrames .thumbs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;padding-bottom:6px}
+.dockFrames .thumb{flex:0 0 74px;position:relative}
+.dockFrames .num{position:absolute;top:2px;left:2px;background:var(--acc);color:var(--ativo-txt);font-weight:800;font-size:10px;border-radius:50%;width:17px;height:17px;line-height:17px}
+.dockFrames .thumb.sobreDrop{border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}
+.menubar{display:flex;gap:2px;padding:6px 14px;background:var(--menubar-bg);border-bottom:1px solid var(--linha);position:relative;z-index:20}
+.menu{position:relative}.menu>button{background:transparent;border:1px solid transparent;box-shadow:none;padding:6px 13px;border-radius:6px}
+.menu>button:hover,.menu.aberto>button{background:color-mix(in srgb,var(--acc) 13%,transparent);border-color:color-mix(in srgb,var(--acc) 40%,transparent);transform:none}
+.menuLista{display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:270px;background:linear-gradient(180deg,var(--menu1),var(--menu2));border:1px solid var(--linha2);border-radius:9px;box-shadow:0 14px 36px rgba(0,0,0,.6);padding:6px}
+.menu.aberto .menuLista{display:block}
+.menuLista button{display:flex;justify-content:space-between;gap:18px;width:100%;text-align:left;background:transparent;border:1px solid transparent;box-shadow:none;padding:8px 10px}
+.menuLista button:hover{background:var(--menu-item-hover);transform:none}
+.menuLista button:disabled{opacity:.45}
+.menuLista kbd{color:var(--mut)}
+.modal{position:fixed;inset:0;background:var(--modal-veu);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal.oculto{display:none}
+.modalCaixa{background:linear-gradient(180deg,var(--menu1),var(--menu2));border:1px solid var(--modal-borda);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.7);padding:18px;max-width:760px;width:100%;max-height:92vh;overflow:auto}
+.modalCaixa h2{margin:0 0 12px;color:var(--card-titulo);letter-spacing:1px;font-size:15px}
+#vdpCanvas,#lutaCanvas{width:640px;max-width:100%;image-rendering:pixelated;border:2px solid #000;border-radius:6px;background:#000}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" id="logoTema" src="dragonpunch_icone.png" alt="DragonPunch">
+  <div><h1><span class="dp">DRAGONPUNCH</span></h1><div class="sub">🐉 Editor de personagens e cenários para Mega Drive — fluxo OpenBOR (animações nomeadas, delay, bbox, attackbox, offset) gerando pra HAMOOPIG/SGDK</div></div>
+</header>
+<div class="menubar" id="menubar">
+ <div class="menu" data-menu="arquivo"><button>Arquivo</button><div class="menuLista">
+   <button data-acao="novo">Novo projeto <kbd>Ctrl+N</kbd></button>
+   <button data-acao="abrir">Abrir projeto… <kbd>Ctrl+O</kbd></button>
+   <button data-acao="salvar">Salvar projeto <kbd>Ctrl+S</kbd></button>
+   <button data-acao="exemplo">Carregar exemplo Yusuke</button></div></div>
+ <div class="menu" data-menu="editar"><button>Editar</button><div class="menuLista">
+   <button data-acao="desfazer">Desfazer <kbd>Ctrl+Z</kbd></button>
+   <button data-acao="refazer">Refazer <kbd>Ctrl+Y</kbd></button>
+   <button data-acao="dupFrame">Duplicar frame <kbd>Ctrl+D</kbd></button>
+   <button data-acao="dupAnim">Duplicar animação <kbd>Ctrl+Shift+D</kbd></button>
+   <button data-acao="espelhar">Espelhar frame <kbd>Ctrl+M</kbd></button>
+   <button data-acao="conferir">Conferir personagem <kbd>F7</kbd></button></div></div>
+ <div class="menu" data-menu="vdp"><button>Visualizador de VDP</button><div class="menuLista">
+   <button data-acao="vdp">Abrir visualizador de VDP <kbd>Ctrl+Shift+V</kbd></button>
+   <button data-acao="vdpPaletas">Paletas e VRAM estimados</button></div></div>
+ <div class="menu" data-menu="exportar"><button>Exportar</button><div class="menuLista">
+   <button data-acao="expProjeto">Projeto completo (JSON) <kbd>Ctrl+E</kbd></button>
+   <button data-acao="expFrames">Frames PNG</button>
+   <button data-acao="expTiras">Tiras por animação</button>
+   <button data-acao="expRes">Recursos SGDK (.res + .h)</button>
+   <button data-acao="expCenario">Cenário PNG</button>
+   <button data-acao="exportarRom">🎮 ROM pra testes (projeto SGDK .zip)</button>
+   <button data-acao="manual">Manual em PDF</button></div></div>
+ <div class="menu" data-menu="executar"><button>Executar</button><div class="menuLista">
+   <button data-acao="previaAnim">▶ Pré-visualizar animação <kbd>F6</kbd></button>
+   <button data-acao="previaLuta">🥊 Luta jogável (prévia) <kbd>F5</kbd></button>
+   <button data-acao="exportarRom">🎮 Exportar ROM pra testes (projeto SGDK)</button></div></div>
+ <div class="menu" data-menu="temas"><button>Temas</button><div class="menuLista">
+   <button data-tema-opcao="normal"><span class="check"></span><span class="temaNome">🐉 Normal — dragão vermelho/fogo</span></button>
+   <button data-tema-opcao="dragonblue"><span class="check"></span><span class="temaNome">🔵 DragonBlue — azul escuro</span></button>
+   <button data-tema-opcao="yellow"><span class="check"></span><span class="temaNome">🟡 Yellow Dragon — amarelo e preto</span></button></div></div>
+</div>
+<div class="modal oculto" id="modalVdp"><div class="modalCaixa">
+ <h2>🖥 VISUALIZADOR DE VDP — como fica no Mega Drive</h2>
+ <canvas id="vdpCanvas" width="320" height="224"></canvas>
+ <div class="aviso relatorio" id="vdpInfo" style="margin-top:12px">Calculando…</div>
+ <div class="linha" style="margin-top:12px"><button id="vdpFechar" class="primario">Fechar</button></div>
+</div></div>
+<div class="modal oculto" id="modalLuta"><div class="modalCaixa">
+ <h2>🥊 LUTA JOGÁVEL — prévia antes de exportar</h2>
+ <canvas id="lutaCanvas" width="320" height="224" tabindex="0"></canvas>
+ <p class="pequeno"><b>Controles:</b> <kbd>←</kbd><kbd>→</kbd> andar (segurar pra trás defende) ·
+ <kbd>↑</kbd> pular · <kbd>↓</kbd> agachar · <kbd>A</kbd> soco fraco · <kbd>S</kbd> soco forte ·
+ <kbd>D</kbd> chute fraco · <kbd>F</kbd> chute forte · <b>especial:</b> meia-lua
+ <kbd>↓</kbd><kbd>↘</kbd><kbd>→</kbd> + soco, ou tecla <kbd>G</kbd> · <kbd>R</kbd> reinicia.
+ Agachado/pulando + golpe sai a versão agachada/aérea. P2 é o espelho do seu personagem com IA simples.</p>
+ <div class="linha"><button id="lutaReiniciar">↺ Reiniciar luta</button>
+ <label style="margin:0"><input type="checkbox" id="lutaIA" checked style="width:auto"> P2 com IA simples</label>
+ <label style="margin:0"><input type="checkbox" id="lutaCaixas" style="width:auto"> mostrar caixas</label>
+ <button id="lutaFechar" class="primario">Fechar</button></div>
+</div></div>
+<nav>
+  <button id="tabPers" class="ativo">🧍 Personagem</button>
+  <button id="tabCen">🏟️ Cenário</button>
+  <button id="tabMus">🎵 Música</button>
+  <button id="tabSfx">🔊 Efeitos Sonoros</button>
+  <button id="tabExp">💾 Exportar / Importar</button>
+  <button id="btnDesfazer" title="Desfazer última alteração (Ctrl+Z)">↩ Desfazer</button>
+</nav>
+<main>
+<!-- ============ PERSONAGEM ============ -->
+<section id="secPers">
+<div class="grid">
+ <div>
+  <div class="card"><h2>1 · Importar sheet</h2>
+    <div class="drop" id="dropSheet">Arraste a sheet PNG aqui<br>ou clique pra escolher</div>
+    <input type="file" id="fileSheet" accept="image/png,image/*" class="oculto">
+    <label>Grade: largura × altura da célula (px)</label>
+    <div class="linha"><input type="number" id="cellW" value="112" min="8" step="8"> × <input type="number" id="cellH" value="120" min="8" step="8">
+    <button id="btnFatiar">Fatiar grade inteira</button></div>
+    <p class="pequeno">Ou arraste sobre a sheet pra recortar um frame no tamanho que quiser. Clique numa célula da grade adiciona só ela. Dica: canvas múltiplo de 8 (ex.: 112×120).</p>
+    <canvas id="sheetCanvas" class="pix" width="320" height="200"></canvas>
+    <div class="pequeno" id="sheetInfo">Nenhuma sheet carregada. O Yusuke de exemplo já vem montado ao lado →</div>
+    <details class="avancado"><summary>Fundo da sheet (chroma)</summary>
+    <label><input type="checkbox" id="chkChroma" checked style="width:auto"> Remover fundo por cor ao importar</label>
+    <div class="linha"><input type="color" id="chromaCor" value="#ff00ff" title="Cor do fundo">
+      <label style="margin:0">tolerância</label><input type="number" id="chromaTol" value="40" min="0" max="255">
+      <button id="btnChromaSheet">Aplicar na sheet atual</button></div>
+    <p class="pequeno">Sheets com fundo magenta (255,0,255), verde ou outra cor sólida viram transparência. Ajuste a cor/tolerância se sobrar franja — sem apagar cores do personagem.</p>
+    </details>
+  </div>
+  <div class="card"><h2>Propriedades do lutador</h2>
+    <div class="linha"><label>Vida <input type="number" id="propVida" value="100" min="1" max="999"></label>
+    <label>Velocidade <input type="number" id="propVelocidade" value="10" min="1" max="30"></label>
+    <label>Força <input type="number" id="propForca" value="10" min="1" max="30"></label></div>
+    <label>Nome do especial</label><input id="propEspecialNome" value="Rei Gun">
+    <label>Comando do especial</label>
+    <div class="linha"><select id="propEspecialComando" style="width:190px">
+      <option value="meia-lua-frente">↓↘→ meia-lua pra frente</option>
+      <option value="meia-lua-tras">↓↙← meia-lua pra trás</option>
+      <option value="shoryuken">→↓↘ shoryuken</option>
+      <option value="charge-tras-frente">segurar ←, depois →</option>
+      <option value="charge-baixo-cima">segurar ↓, depois ↑</option>
+      <option value="dois-botoes">dois botões juntos</option></select>
+    <select id="propEspecialBotao" style="width:120px"><option>X/Y soco</option><option>A/B chute</option><option>qualquer golpe</option></select></div>
+    <label><input type="checkbox" id="propEspecialChao" checked style="width:auto"> Especial só no chão</label>
+    <p class="pequeno">Tudo salvo no projeto JSON e exportado nos dados .h pra ligar na HAMOOPIG.</p>
+  </div>
+  <div class="card"><h2>Paleta do lutador</h2>
+    <div class="swatches" id="paleta"></div>
+    <div class="aviso" id="paletaAviso">—</div>
+    <p class="pequeno">Mega Drive: 15 cores úteis por lutador (+ transparente). Contagem já com snap pra grade 9-bit do hardware. Clique numa cor pra trocar (recolor):</p>
+    <div class="linha"><input type="color" id="recolorNova" value="#3040ff">
+      <button id="btnRecolorFrame">Trocar no frame</button>
+      <button id="btnRecolorTodos">Trocar em todos</button></div>
+    <div class="linha" style="margin-top:8px"><button id="btnPaletaP2">🎨 Criar paleta P2</button>
+      <button id="btnAplicarP2">Aplicar P2 numa cópia do frame</button></div>
+    <div class="swatches" id="paletaP2" style="margin-top:8px"></div>
+    <div class="pequeno" id="recolorInfo">Nenhuma cor selecionada.</div>
+  </div>
+ </div>
+ <div>
+  <div class="card"><h2>Assistente de personagem completo</h2>
+    <div class="linha"><strong id="checkResumo">0%</strong><span class="pequeno">das animações necessárias</span>
+    <button id="btnConferir" class="primario">🔎 Conferir personagem</button></div>
+    <div class="barra" style="margin-top:8px"><div id="checkBarra" style="width:0%"></div></div>
+    <div class="checkGrid" id="checkList"></div>
+    <p class="pequeno">Clique num item faltando pra criar a animação vazia com o estado HAMOOPIG certo; clique num item ok pra selecionar e tocar. Depois é só adicionar frames (duplo clique nos frames).</p>
+    <div class="aviso relatorio oculto" id="relatorio"></div>
+  </div>
+  <div class="card"><h2>3 · Animações (estilo OpenBOR)</h2>
+    <div class="linha"><input id="novaAnimNome" placeholder="Nome (ex.: attack1, freespecial)" style="width:170px">
+    <input type="number" id="novaAnimEstado" placeholder="Estado" title="Código do estado na HAMOOPIG (100 idle, 101 soco fraco, 420 walk, 700 especial...)" style="width:90px">
+    <button id="btnNovaAnim" class="primario">+ Nova animação</button></div>
+    <p class="pequeno">Como no OpenBOR: animação nomeada (idle, walk, attack1, pain, fall...) com delay por frame. Delay aqui é em ticks a 60fps (6 = 0,1s; delay 10 do OpenBOR ≈ 6 ticks). O número do estado HAMOOPIG vai por baixo. Duplo clique num frame adiciona na animação selecionada.</p>
+    <div id="animList"></div>
+  </div>
+ </div>
+ <div>
+  <div class="card"><h2>4 · Frame selecionado</h2>
+    <div class="linha" role="radiogroup">
+      <button data-modo="hurt" class="modo ativo">🟦 Bbox (hurtbox)</button>
+      <button data-modo="hit" class="modo">🟥 Attackbox</button>
+      <button data-modo="pivo" class="modo">📍 Offset (pivô/pés)</button>
+    </div>
+    <p class="pequeno">Igual ao OpenBOR: arraste pra desenhar a bbox/attackbox; no modo offset, clique onde ficam os pés (o offset do frame).</p>
+    <canvas id="frameCanvas" class="pix" width="336" height="360"></canvas>
+    <div class="pequeno" id="frameInfo">—</div>
+  </div>
+  <div class="card"><h2>Ferramentas (só sprites existentes)</h2>
+    <div class="toolGrid">
+      <button id="btnEspelhar">🪞 Espelhar frame</button>
+      <button id="btnAmpliar">🔍 Ampliar 1,5× limpo</button>
+      <button id="btnRecortarParte">✂️ Recortar pedaço</button>
+      <button id="btnColarParte">🧩 Colar pedaço</button>
+    </div>
+    <div class="linha" style="margin-top:9px"><img id="partePreview" alt="pedaço recortado">
+      <span class="pequeno" id="parteInfo">Compor frame: recorte um pedaço de qualquer frame (arrastando sobre ele), selecione o frame-base e cole clicando onde o pedaço entra. Nasce um frame novo composto — nada desenhado do zero.</span></div>
+    <p class="pequeno">Ampliar 1,5× usa Scale3x + redução por maioria (o método do projeto): contorno liso, sem blur, paleta preservada. Ideal pra sheet em escala SNES virar tamanho Mega Drive.</p>
+  </div>
+  <div class="card"><h2>Pré-visualização</h2>
+    <canvas id="previewCanvas" class="pix" width="320" height="224" style="width:100%"></canvas>
+    <div class="linha" style="margin-top:8px">
+      <button id="btnPlay" class="primario">▶ Tocar animação</button>
+      <label style="margin:0"><input type="checkbox" id="chkCaixas" checked style="width:auto"> mostrar caixas</label>
+      <label style="margin:0"><input type="checkbox" id="chkEspelho" style="width:auto"> espelhar (P2)</label>
+    </div>
+  </div>
+ </div>
+</div>
+  <div class="card dockFrames"><h2>2 · Frames <span class="pequeno" id="frameCount"></span></h2>
+    <div class="passos"><span class="passo"><b>1</b> Importar a sheet</span><span class="passo"><b>2</b> Fatiar os frames</span><span class="passo"><b>3</b> Arrastar pra animação ↓</span></div>
+    <div class="linha"><label style="margin:0">Personagem</label><input id="charName" value="Yusuke" style="width:150px">
+    <button id="btnAddAnim" class="primario">＋ Adicionar frame à animação</button>
+    <button id="dockAnim" class="ativo">🎞 Animação atual (em ordem)</button>
+    <button id="dockTodos">Todos os frames</button></div>
+    <p class="pequeno" id="dockDica">Clique num frame pra ver/editar. <b>Arraste</b> o frame até uma animação abaixo (ou duplo clique) pra adicionar.</p>
+    <div class="thumbs" id="thumbs" style="margin-top:10px"></div>
+    <details class="avancado"><summary>Ações avançadas dos frames</summary>
+      <div class="linha">
+        <button id="btnDupFrame">⧉ Duplicar frame</button>
+        <button id="btnDelFrame">🗑 Excluir frame</button>
+        <button id="btnSemHit">Remover attackbox</button>
+        <button id="btnExemplo">↺ Recarregar exemplo Yusuke</button>
+        <button id="btnLimpar">Limpar tudo</button>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CENÁRIO ============ -->
+<section id="secCen" class="oculto">
+<div class="grid" style="grid-template-columns:340px 1fr">
+ <div class="card"><h2>Cenário</h2>
+  <div class="drop" id="dropCen">Arraste a imagem do cenário aqui<br>ou clique pra escolher</div>
+  <input type="file" id="fileCen" accept="image/png,image/*" class="oculto">
+  <label>Nome</label><input id="cenNome" value="Raizen Stage">
+  <label>Tamanho do recorte</label>
+  <select id="cenTam"><option value="320">320×224 (tela fixa)</option><option value="512">512×224 (com câmera)</option></select>
+  <label>Deslocamento X <span id="cenOffXVal"></span></label><input type="range" id="cenOffX" min="0" max="0" value="0">
+  <label>Deslocamento Y <span id="cenOffYVal"></span></label><input type="range" id="cenOffY" min="0" max="0" value="0">
+  <div class="linha" style="margin-top:10px">
+    <label style="margin:0"><input type="checkbox" id="chkNevoa" checked style="width:auto"> névoa na frente</label>
+    <label style="margin:0"><input type="checkbox" id="chkLutador" checked style="width:auto"> lutador de referência</label>
+  </div>
+  <div class="aviso" id="cenAviso">—</div>
+  <p class="pequeno">Cenário usa PAL0 (15 cores) + névoa na PAL1. Até ~30 cores dá pra dividir em 2 paletas. Arraste a imagem na prévia pra posicionar o recorte.</p>
+  <div class="linha"><button id="btnCenExemplo">Recarregar Raizen de exemplo</button></div>
+ </div>
+ <div class="card"><h2>Pré-visualização 320×224</h2>
+  <canvas id="cenarioCanvas" class="pix" width="320" height="224" style="width:100%;cursor:grab"></canvas>
+  <p class="pequeno">A prévia mostra a janela de 320px; com recorte 512×224 a câmera desliza — use o deslocamento X pra conferir as pontas.</p>
+ </div>
+</div>
+</section>
+
+
+<!-- ============ MUSICA ============ -->
+<section id="secMus" class="oculto">
+<div class="grid" style="grid-template-columns:1fr 1fr">
+ <div class="card"><h2>🎵 Música do jogo</h2>
+  <div class="drop" id="dropMus">Arraste a música (wav/mp3/ogg) aqui<br>ou clique pra escolher</div>
+  <input type="file" id="fileMus" accept="audio/*" class="oculto">
+  <label>Nome da faixa</label><input id="musNome" value="Tema do Torneio das Trevas (sombrio)">
+  <canvas id="musOnda" class="pix" width="640" height="90" style="width:100%;margin-top:10px"></canvas>
+  <audio id="musPlayer" controls style="width:100%;margin-top:8px"></audio>
+  <div class="linha" style="margin-top:8px">
+    <button id="musTocarLoop" class="primario">▶ Tocar com loop</button>
+    <button id="musParar">⏸ Parar</button>
+    <span class="pequeno" id="musInfo">—</span></div>
+  <label>Loop: início (s) → fim (s)</label>
+  <div class="linha"><input type="number" id="musLoopIni" value="0" min="0" step="0.1">
+    <button id="musMarcaIni" title="Usa o tempo atual do player">⌖ marcar início aqui</button>
+    <input type="number" id="musLoopFim" value="65.45" min="0" step="0.1">
+    <button id="musMarcaFim" title="Usa o tempo atual do player">⌖ marcar fim aqui</button></div>
+  <label>Volume <span id="musVolVal"></span></label>
+  <input type="range" id="musVolume" min="0" max="100" value="80">
+  <div class="linha" style="margin-top:8px">
+    <button id="musExportar">⬇ Exportar música + config (JSON)</button>
+    <button id="musExemplo">↺ Recarregar tema de exemplo</button></div>
+  <p class="pequeno">A faixa, o loop e o volume vão salvos no projeto e dentro do
+  <b>Exportar ROM pra testes</b> (pasta <kbd>musica/</kbd>). Honesto: o Mega Drive toca
+  música pelo driver <b>XGM</b> (formato de tracker FM/PSG, não mp3) — converter a faixa
+  pra XGM é o próximo passo (tracker tipo Furnace/DefleMask exportando XGM, como no plano
+  do projeto). O tracker leve abaixo já compõe no espírito FM/PSG e exporta as notas.</p>
+ </div>
+ <div class="card"><h2>🎹 Tracker leve FM/PSG (prévia WebAudio)</h2>
+  <div class="linha">
+    <button data-canal="fm" class="canalTracker ativo">FM (lead)</button>
+    <button data-canal="psg" class="canalTracker">PSG (baixo)</button>
+    <button data-canal="bat" class="canalTracker">Bateria</button>
+    <label style="margin:0">BPM <input type="number" id="trackerBpm" value="132" min="60" max="220"></label></div>
+  <canvas id="trackerCanvas" class="pix" width="640" height="264" style="width:100%;margin-top:10px;cursor:pointer"></canvas>
+  <p class="pequeno">32 passos × 12 notas (uma oitava). Clique numa célula pra pôr/tirar nota
+  no canal selecionado. FM = senoide com modulador (sabor YM2612), PSG = onda quadrada
+  (sabor SN76489), bateria = ruído. É prévia de composição — as notas exportam em JSON/.h
+  pra virar XGM no Furnace; o WAV renderizado serve pra ouvir/compartilhar.</p>
+  <div class="linha">
+    <button id="trackerTocar" class="primario">▶ Tocar tracker</button>
+    <button id="trackerLimpar">Limpar canal</button>
+    <button id="trackerWav">⬇ Renderizar WAV</button>
+    <button id="trackerNotas">⬇ Exportar notas (JSON + .h)</button></div>
+ </div>
+</div>
+</section>
+
+<!-- ============ EFEITOS ============ -->
+<section id="secSfx" class="oculto">
+<div class="grid" style="grid-template-columns:1fr 1fr">
+ <div class="card"><h2>🔊 Efeitos sonoros</h2>
+  <div class="drop" id="dropSfx">Arraste um efeito curto (wav/mp3/ogg) aqui<br>ou clique pra escolher</div>
+  <input type="file" id="fileSfx" accept="audio/*" class="oculto">
+  <p class="pequeno">Ou crie por síntese (sem gravar nada):</p>
+  <div class="toolGrid">
+    <button data-sintese="soco">💨 Soco (whoosh)</button>
+    <button data-sintese="chute">🦵 Chute (whoosh grave)</button>
+    <button data-sintese="impacto">💥 Impacto</button>
+    <button data-sintese="defesa">🛡 Defesa (tick)</button>
+    <button data-sintese="charge">⚡ Charge do especial</button>
+    <button data-sintese="especial">🔥 Especial (disparo)</button>
+    <button data-sintese="pulo">⬆ Pulo</button>
+    <button data-sintese="ko">🏆 K.O.</button>
+  </div>
+  <div class="linha" style="margin-top:10px">
+    <button id="sfxExportar" class="primario">⬇ Exportar efeitos (.zip de WAVs)</button>
+    <button id="sfxExemplos">↺ Recarregar efeitos de exemplo</button></div>
+  <p class="pequeno">Efeitos curtos em WAV vão <b>de verdade pra ROM</b>: no Exportar ROM eles
+  entram em <kbd>res/sfx/</kbd> com linhas <kbd>WAV … XGM</kbd> no <kbd>sound.res</kbd> e o
+  código gerado toca cada um no estado associado (soco, impacto, especial…).</p>
+ </div>
+ <div class="card"><h2>Efeitos do projeto <span class="pequeno" id="sfxCount"></span></h2>
+  <div id="sfxLista"></div>
+ </div>
+</div>
+</section>
+
+<!-- ============ EXPORTAR ============ -->
+<section id="secExp" class="oculto">
+<div class="grid" style="grid-template-columns:1fr 1fr">
+ <div class="card"><h2>Exportar personagem</h2>
+  <div class="linha">
+    <button id="expJson" class="primario">⬇ Salvar projeto completo (JSON + frames)</button>
+    <button id="expFrames">⬇ Frames PNG (um a um)</button>
+    <button id="expTiras">⬇ Tiras por animação (PNG)</button>
+    <button id="expRes">⬇ Recursos SGDK (.res + dados .h)</button>
+    <button id="expRom" class="primario">🎮 Exportar ROM pra testes (projeto SGDK .zip)</button>
+  </div>
+  <p class="pequeno">As tiras saem no formato que o rescomp espera: frames lado a lado, canvas uniforme. O arquivo <kbd>.res</kbd> já traz as linhas <kbd>SPRITE</kbd> por estado e o <kbd>.h</kbd> traz pivô, tempos e caixas pra ligar na HAMOOPIG. <b>Exportar ROM pra testes</b> gera o projeto SGDK completo (código C com a FSM do personagem, recursos, cenário e instruções) num .zip pronto pra compilar com Docker/SGDK — o .bin sai da compilação, o editor não compila sozinho.</p>
+  <div class="aviso" id="expAviso">—</div>
+ </div>
+ <div class="card"><h2>Exportar cenário / Importar</h2>
+  <div class="linha">
+    <button id="expCenPng" class="primario">⬇ Cenário recortado (PNG)</button>
+    <button id="expCenJson">⬇ JSON do cenário</button>
+  </div>
+  <label style="margin-top:16px">Abrir projeto completo / JSON de personagem (volta pra edição)</label>
+  <input type="file" id="fileJson" accept=".json,application/json">
+  <p class="pequeno">Tudo é salvo automaticamente neste navegador/app ao editar. Exportar o JSON é o backup de verdade — guarde junto do projeto.</p>
+ </div>
+</div>
+</section>
+</main>
+<script src="exemplo.js"></script>
+<script src="exemplo_musica.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

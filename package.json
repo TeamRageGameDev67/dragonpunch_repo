@@ -1,0 +1,17 @@
+{
+  "name": "dragonpunch",
+  "version": "0.4.0",
+  "description": "DragonPunch — editor de personagens e cenários para HAMOOPIG/SGDK (Mega Drive), no fluxo do OpenBOR",
+  "main": "main.js",
+  "author": "igor + Mimo",
+  "license": "MIT",
+  "productName": "DragonPunch",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^28.3.3"
+  },
+  "scripts": {
+    "start": "electron .",
+    "pack-win": "electron-packager . DragonPunch --platform=win32 --arch=x64 --out=dist --overwrite --icon=dragonpunch.ico --ignore=\"^/dist\" --ignore=\"^/node_modules\" --ignore=\"previa_.*\\.png\""
+  }
+}
